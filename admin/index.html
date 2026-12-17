@@ -1,0 +1,137 @@
+﻿<!DOCTYPE html>
+<html lang="pt-AO">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Admin | Belíssima Spa</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/admin.css">
+</head>
+<body class="admin-body">
+  <div class="admin-shell">
+    <header class="admin-header">
+      <div class="admin-brand">
+        <span class="admin-logo">BS</span>
+        <div>
+          <p class="admin-title">Belíssima Spa</p>
+          <p class="admin-subtitle">Painel de agendamentos</p>
+        </div>
+      </div>
+      <div class="admin-header-actions">
+        <span class="admin-status" id="apiStatus"><span class="status-dot"></span> A ligar...</span>
+        <a href="../index.html" class="admin-link" target="_blank" rel="noopener noreferrer">Ver site</a>
+        <button type="button" class="admin-logout" id="logoutBtn" hidden>Sair</button>
+      </div>
+    </header>
+
+    <!-- Login -->
+    <main class="admin-main" id="loginScreen">
+      <section class="admin-card admin-login-card">
+        <p class="admin-eyebrow">Área restrita</p>
+        <h1 class="admin-h1">Acesso administrativo</h1>
+        <p class="admin-muted">Introduza a palavra-passe para gerir os agendamentos da Belíssima Spa.</p>
+        <form id="loginForm" class="admin-form" novalidate>
+          <div class="admin-field">
+            <label for="password">Palavra-passe</label>
+            <input type="password" id="password" name="password" class="admin-input" placeholder="Palavra-passe do painel" required autocomplete="current-password">
+          </div>
+          <div class="admin-form-message" id="loginMessage" role="status" aria-live="polite"></div>
+          <button type="submit" class="admin-btn admin-btn--primary" id="loginBtn">Entrar</button>
+        </form>
+        
+      </section>
+    </main>
+
+    <!-- Dashboard -->
+    <main class="admin-main admin-dashboard" id="dashboardScreen" hidden>
+      <section class="admin-welcome">
+        <div>
+          <p class="admin-eyebrow">Painel de gestão</p>
+          <h1 class="admin-h1">Agendamentos</h1>
+          <p class="admin-muted">Confirme pedidos, acompanhe o estado e consulte os contactos das clientes.</p>
+        </div>
+        <div class="admin-welcome-actions">
+          <button type="button" class="admin-btn admin-btn--ghost" id="refreshBtn">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2.34 5.66M20 4v7h-7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            Actualizar
+          </button>
+          <a class="admin-btn admin-btn--ghost" href="https://docs.google.com/spreadsheets/" target="_blank" rel="noopener noreferrer">Abrir Sheets</a>
+        </div>
+      </section>
+
+      <section class="admin-stats" aria-label="Resumo dos agendamentos">
+        <article class="stat-card">
+          <p class="stat-card-label">Total</p>
+          <p class="stat-card-value" id="statTotal">0</p>
+          <p class="stat-card-foot">pedidos recebidos</p>
+        </article>
+        <article class="stat-card stat-card--pending">
+          <p class="stat-card-label">Pendentes</p>
+          <p class="stat-card-value" id="statPending">0</p>
+          <p class="stat-card-foot">por confirmar</p>
+        </article>
+        <article class="stat-card stat-card--confirmed">
+          <p class="stat-card-label">Confirmados</p>
+          <p class="stat-card-value" id="statConfirmed">0</p>
+          <p class="stat-card-foot">agendados</p>
+        </article>
+        <article class="stat-card stat-card--cancelled">
+          <p class="stat-card-label">Cancelados</p>
+          <p class="stat-card-value" id="statCancelled">0</p>
+          <p class="stat-card-foot">não realizados</p>
+        </article>
+      </section>
+
+      <section class="admin-card admin-table-card">
+        <div class="admin-filters">
+          <div class="admin-field admin-field--inline">
+            <label for="filterStatus">Estado</label>
+            <select id="filterStatus" class="admin-input">
+              <option value="">Todos</option>
+              <option value="Pendente">Pendente</option>
+              <option value="Confirmado">Confirmado</option>
+              <option value="Cancelado">Cancelado</option>
+              <option value="Concluído">Concluído</option>
+            </select>
+          </div>
+          <div class="admin-field admin-field--inline">
+            <label for="filterDate">Data</label>
+            <input type="date" id="filterDate" class="admin-input">
+          </div>
+          <div class="admin-field admin-field--inline admin-field--search">
+            <label for="filterSearch">Pesquisar</label>
+            <input type="search" id="filterSearch" class="admin-input" placeholder="Nome, telefone ou serviço">
+          </div>
+        </div>
+
+        <div class="admin-feedback" id="dashboardMessage" role="status" aria-live="polite"></div>
+
+        <div class="admin-table-wrap">
+          <table class="admin-table">
+            <thead>
+              <tr>
+                <th>Recebido</th>
+                <th>Cliente</th>
+                <th>Contacto</th>
+                <th>Serviço</th>
+                <th>Data / Hora</th>
+                <th>Observações</th>
+                <th>Estado</th>
+                <th>Acção</th>
+              </tr>
+            </thead>
+            <tbody id="bookingsBody">
+              <tr><td colspan="8" class="admin-empty">A carregar agendamentos...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="js/admin.js"></script>
+</body>
+</html>

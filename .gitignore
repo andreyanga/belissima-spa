@@ -1,0 +1,15 @@
+# Backups da versão anterior (BellaVita)
+*.bak.*
+
+# Variáveis de ambiente e configuração local
+.env
+.env.*
+.vercel
+
+# Dependências (este projeto não usa, mas previne acidentes)
+node_modules/
+
+# Ficheiros do sistema
+.DS_Store
+Thumbs.db
+desktop.ini
