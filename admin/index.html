@@ -33,10 +33,10 @@
         <p class="admin-eyebrow">Área restrita</p>
         <h1 class="admin-h1">Acesso administrativo</h1>
         <p class="admin-muted">Introduza a palavra-passe para gerir os agendamentos da Belíssima Spa.</p>
-        <form id="loginForm" class="admin-form" novalidate>
+        <form id="loginForm" class="admin-form" method="post" novalidate>
           <div class="admin-field">
             <label for="password">Palavra-passe</label>
-            <input type="password" id="password" name="password" class="admin-input" placeholder="Palavra-passe do painel" required autocomplete="current-password">
+            <input type="password" id="password" class="admin-input" placeholder="Palavra-passe do painel" required autocomplete="current-password">
           </div>
           <div class="admin-form-message" id="loginMessage" role="status" aria-live="polite"></div>
           <button type="submit" class="admin-btn admin-btn--primary" id="loginBtn">Entrar</button>

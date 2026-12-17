@@ -14,6 +14,11 @@
 (function () {
   'use strict';
 
+  // Remove a palavra-passe do URL se alguma versão antiga a tiver colocado em ?password=
+  if (window.location.search && /[?&]password=/i.test(window.location.search)) {
+    history.replaceState(null, '', window.location.pathname);
+  }
+
   const ADMIN_PASSWORD = 'adminbelissima2026'; // <-- alterar
   const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbxI74D6L7-ejGmkTZzAr2ZYTn9f-kAQqJIIQQ-3-863_ip3ka6WPQbalvySgOSWMbIwRA/exec';
 
